@@ -66,6 +66,10 @@ function desenharInicio() {
   const lista = $("lista-temas");
   lista.innerHTML = "";
   for (const tema of TEMAS) {
+    if (tema.niveis) {
+      lista.appendChild(cartaoComNiveis(tema));
+      continue;
+    }
     const recorde = salvo.recordes[chaveRecorde(tema, salvo.comTempo)];
     const cartao = document.createElement("button");
     cartao.className = "tema";
@@ -85,6 +89,34 @@ function desenharInicio() {
   lista.appendChild(embreve);
 
   mostrarTela("inicio");
+}
+
+// Um tema com níveis (ex.: bandeiras) vira um cartão com um botão para cada nível.
+// Cada nível joga como um tema separado, com recorde e baralho próprios.
+function temaDoNivel(tema, nivel) {
+  return { ...tema, ...nivel, id: `${tema.id}-${nivel.id}`, nome: `${tema.nome} (${nivel.nome})`, niveis: undefined };
+}
+
+function cartaoComNiveis(tema) {
+  const cartao = document.createElement("div");
+  cartao.className = "tema";
+  cartao.style.setProperty("--cor", tema.cor || "#ff6fa5");
+  cartao.innerHTML = `
+    <span class="tema-icone">${tema.icone}</span>
+    <span class="tema-nome">${tema.nome}</span>
+    <span class="tema-desc">${tema.descricao || ""}</span>
+    <span class="niveis"></span>`;
+  for (const nivel of tema.niveis) {
+    const jogavel = temaDoNivel(tema, nivel);
+    const recorde = salvo.recordes[chaveRecorde(jogavel, salvo.comTempo)];
+    const b = document.createElement("button");
+    b.className = "nivel";
+    b.innerHTML = `<span>${nivel.icone} ${nivel.nome}</span>
+      <small>${nivel.perguntas.length} países · ${recorde ? `🏆 ${recorde}` : "sem recorde"}</small>`;
+    b.addEventListener("click", () => comecar(jogavel));
+    cartao.querySelector(".niveis").appendChild(b);
+  }
+  return cartao;
 }
 
 document.querySelectorAll("input[name=modo]").forEach((input) =>
@@ -126,7 +158,9 @@ function mostrarPergunta() {
 
   $("contador").textContent = `Pergunta ${jogo.indice + 1} de ${jogo.perguntas.length}`;
   $("placar").textContent = `⭐ ${jogo.pontos}`;
-  $("emojis").textContent = p.emojis;
+  if (p.desenho) $("emojis").innerHTML = p.desenho; // desenhos vêm dos nossos arquivos de tema
+  else $("emojis").textContent = p.emojis;
+  $("emojis").classList.toggle("com-desenho", !!p.desenho);
   $("emojis").classList.remove("pula");
   void $("emojis").offsetWidth; // reinicia a animação
   $("emojis").classList.add("pula");

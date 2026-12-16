@@ -582,3 +582,58 @@ button.tema:active {
     transform: scaleX(1);
   }
 }
+
+/* ---------- Temas com níveis (ex.: bandeiras) ---------- */
+
+.niveis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.nivel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 18px;
+  background: var(--cor, var(--rosa));
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s;
+}
+
+.nivel small {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.nivel:hover {
+  transform: translateY(-3px);
+}
+
+.nivel:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Pergunta com desenho (bandeira) ---------- */
+
+.emojis.com-desenho {
+  display: flex;
+  justify-content: center;
+}
+
+.emojis.com-desenho svg {
+  width: min(330px, 80vw);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}

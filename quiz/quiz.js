@@ -63,9 +63,11 @@ function montarRodada(tema, escolhidas) {
     .map((r) => porResposta.get(r))
     .map((p) => ({
       emojis: p.emojis || "",
+      desenho: p.desenho || "", // SVG desenhado (ex.: bandeiras), mostrado no lugar dos emojis
       pergunta: p.pergunta || tema.pergunta || "",
       resposta: p.resposta,
-      opcoes: embaralhar([p.resposta, ...p.erradas]),
+      // Um tema pode gerar as opções erradas na hora (ex.: bandeiras), em vez de deixar escritas.
+      opcoes: embaralhar([p.resposta, ...(tema.sortearErradas ? tema.sortearErradas(p) : p.erradas)]),
     }));
 }
 
