@@ -30,7 +30,7 @@ corrigirEscolha();
 function carregarSalvo() {
   try {
     return JSON.parse(localStorage.getItem(CHAVE_SALVO)) || {};
-  } catch {
+  } catch (e) {
     return {};
   }
 }
@@ -149,7 +149,7 @@ function renderTabuleiro() {
       if (valor) el.append(avatarEl(personagem(conteudo)));
     }
 
-    el.classList.toggle("vencedora", Boolean(estado.linhaVencedora?.includes(i)));
+    el.classList.toggle("vencedora", Boolean(estado.linhaVencedora && estado.linhaVencedora.includes(i)));
     el.disabled = Boolean(valor || estado.vencedor || cpuPensando);
     el.setAttribute("aria-label", valor ? `Casa ${i + 1}: ${nomeDe(valor)}` : `Casa ${i + 1}, vazia`);
   });

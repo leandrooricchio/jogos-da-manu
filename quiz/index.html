@@ -7,6 +7,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Se algo der errado (ex.: navegador antigo), mostra o erro na tela em vez de ficar tudo parado. -->
+  <div id="erro" hidden></div>
+  <script>
+    window.addEventListener("error", function (e) {
+      var caixa = document.getElementById("erro");
+      caixa.hidden = false;
+      caixa.textContent = "Ops! Algo deu errado: " + e.message + " (" + (e.filename || "").split("/").pop() + ", linha " + e.lineno + ")";
+    });
+  </script>
   <div id="fundo" aria-hidden="true"></div>
   <div id="confete" aria-hidden="true"></div>
 

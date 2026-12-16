@@ -29,9 +29,10 @@ const RODADAS_SEM_REPETIR = 3;
 function sortearDoBaralho(tema, baralho, quantidade = PERGUNTAS_POR_RODADA) {
   const todas = tema.perguntas.map((p) => p.resposta);
   const existe = (r) => todas.includes(r);
-  let recentes = baralho?.recentes || (baralho?.ultima ? [baralho.ultima] : []); // "ultima" = formato antigo
+  baralho = baralho || {};
+  let recentes = baralho.recentes || (baralho.ultima ? [baralho.ultima] : []); // "ultima" = formato antigo
   recentes = recentes.slice(-RODADAS_SEM_REPETIR).map((rodada) => rodada.filter(existe));
-  let fila = (baralho?.fila || []).filter(existe);
+  let fila = (baralho.fila || []).filter(existe);
   const escolhidas = [];
   quantidade = Math.min(quantidade, todas.length);
 
@@ -46,7 +47,7 @@ function sortearDoBaralho(tema, baralho, quantidade = PERGUNTAS_POR_RODADA) {
         .map((rodada) => rodada.filter((r) => !usadas.has(r) && (usadas.add(r), true)))
         .reverse();
       const outras = todas.filter((r) => !usadas.has(r));
-      fila = [outras, ...grupos, escolhidas].flatMap((g) => embaralhar(g));
+      fila = [].concat(...[outras, ...grupos, escolhidas].map((g) => embaralhar(g)));
     }
     const r = fila.shift();
     if (!escolhidas.includes(r)) escolhidas.push(r);

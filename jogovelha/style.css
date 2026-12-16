@@ -31,6 +31,7 @@ main {
 
 h1 {
   margin: 4px 0 14px;
+  font-size: 2.8rem;
   font-size: clamp(1.8rem, 5vw, 2.8rem);
   color: var(--rosa);
   text-shadow: 0 3px 0 #fff, 0 6px 14px rgba(255, 111, 165, 0.25);
@@ -329,7 +330,10 @@ img.foto {
 
 #neve {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
@@ -358,7 +362,10 @@ img.foto {
 
 #festa {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 5;
   overflow: hidden;

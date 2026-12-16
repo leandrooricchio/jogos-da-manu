@@ -3,8 +3,8 @@
 // pequenos viram formas simples.
 //
 // COMO ADICIONAR UM PAÍS: copie uma linha de PAISES e mude o nome, o nível e o desenho.
-//   nivel 1 = aparece no Fácil e no Difícil (países bem conhecidos)
-//   nivel 2 = só no Difícil
+//   nivel 1 = aparece no "Bandeiras fácil" e no "Bandeiras difícil" (países bem conhecidos)
+//   nivel 2 = só no "Bandeiras difícil"
 // As opções erradas são escolhidas sozinhas, pelas cores da bandeira:
 //   Fácil   = países do Fácil com bandeiras de cores bem diferentes
 //   Difícil = países com bandeiras de cores parecidas
@@ -106,7 +106,7 @@
     { nome: "Argentina", nivel: 1, svg: faixasH(AC, BR, AC) + sol(150, 100, 13, AM) },
     { nome: "Portugal", nivel: 1, svg: faixasVp([2, 3], [VD, VM]) + circ(120, 100, 40, AM) + circ(120, 100, 30, VM) + ret(102, 78, 36, 44, BR) + ret(110, 86, 20, 26, AZ) },
     { nome: "Estados Unidos", nivel: 1, svg: listras(13, VM, BR) + ret(0, 0, 130, 108, AZ) +
-        [0, 1, 2, 3, 4].flatMap((l) => [0, 1, 2, 3, 4, 5].map((c) => estrela(14 + c * 21 + (l % 2) * 6, 14 + l * 20, 6, BR))).join("") },
+        [0, 1, 2, 3, 4].map((l) => [0, 1, 2, 3, 4, 5].map((c) => estrela(14 + c * 21 + (l % 2) * 6, 14 + l * 20, 6, BR)).join("")).join("") },
     { nome: "Japão", nivel: 1, svg: fundo(BR) + circ(150, 100, 60, VM) },
     { nome: "Itália", nivel: 1, svg: faixasV(VD, BR, VM) },
     { nome: "França", nivel: 1, svg: faixasV(AZ, BR, VM) },
@@ -154,7 +154,7 @@
     { nome: "Polônia", nivel: 1, svg: faixasH(BR, VM) },
     { nome: "Áustria", nivel: 1, svg: faixasH(VM, BR, VM) },
     { nome: "Croácia", nivel: 1, svg: faixasH(VM, BR, AZ) +
-        [0, 1, 2, 3].flatMap((l) => [0, 1, 2, 3, 4].map((c) => ret(125 + c * 10, 64 + l * 12, 10, 12, (l + c) % 2 ? BR : VM))).join("") +
+        [0, 1, 2, 3].map((l) => [0, 1, 2, 3, 4].map((c) => ret(125 + c * 10, 64 + l * 12, 10, 12, (l + c) % 2 ? BR : VM)).join("")).join("") +
         `<rect x="125" y="64" width="50" height="48" fill="none" stroke="${AZ}" stroke-width="3"/>` },
     { nome: "Marrocos", nivel: 1, svg: fundo(VM) +
         `<polygon points="${[0, 2, 4, 1, 3].map((i) => { const a = ((-90 + i * 72) * Math.PI) / 180; return `${(150 + 42 * Math.cos(a)).toFixed(1)},${(102 + 42 * Math.sin(a)).toFixed(1)}`; }).join(" ")}" fill="none" stroke="${VD}" stroke-width="7" stroke-linejoin="round"/>` },
@@ -284,28 +284,27 @@
 
   const faceis = paises.filter((p) => p.nivel === 1);
 
+  // Dois temas separados: cada um com seu cartão, recorde e baralho.
+  // (os ids "bandeiras-facil" e "bandeiras-dificil" guardam os recordes; não mude)
   TEMAS.push({
-    id: "bandeiras",
-    nome: "Bandeiras",
+    id: "bandeiras-facil",
+    nome: "Bandeiras fácil",
     icone: "🌎",
-    cor: "#4f8fdc",
-    descricao: "De que país é essa bandeira?",
+    cor: "#2fa86b",
+    descricao: "Países conhecidos. De que país é essa bandeira?",
     pergunta: "De que país é essa bandeira?",
-    niveis: [
-      {
-        id: "facil",
-        nome: "Fácil",
-        icone: "😊",
-        perguntas: faceis,
-        sortearErradas: (p) => sortearErradas(p, faceis, false), // cores bem diferentes
-      },
-      {
-        id: "dificil",
-        nome: "Difícil",
-        icone: "🔥",
-        perguntas: paises,
-        sortearErradas: (p) => sortearErradas(p, paises, true), // cores parecidas
-      },
-    ],
+    perguntas: faceis,
+    sortearErradas: (p) => sortearErradas(p, faceis, false), // cores bem diferentes
+  });
+
+  TEMAS.push({
+    id: "bandeiras-dificil",
+    nome: "Bandeiras difícil",
+    icone: "🔥",
+    cor: "#4f8fdc",
+    descricao: "Mais de 100 países, com opções de cores parecidas!",
+    pergunta: "De que país é essa bandeira?",
+    perguntas: paises,
+    sortearErradas: (p) => sortearErradas(p, paises, true), // cores parecidas
   });
 })();

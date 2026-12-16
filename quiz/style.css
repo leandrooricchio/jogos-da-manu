@@ -47,6 +47,7 @@ button:focus-visible {
 
 h1 {
   margin: 10px 0 4px;
+  font-size: 3.4rem;
   font-size: clamp(2.2rem, 7vw, 3.4rem);
   color: var(--rosa);
   text-shadow: 0 3px 0 #fff, 0 6px 14px rgba(255, 111, 165, 0.3);
@@ -63,7 +64,10 @@ h1 {
 #fundo,
 #confete {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: hidden;
   pointer-events: none;
 }
@@ -322,6 +326,7 @@ button.tema:active {
 }
 
 .emojis {
+  font-size: 6.5rem;
   font-size: clamp(3.6rem, 14vw, 6.5rem);
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -507,6 +512,7 @@ button.tema:active {
 }
 
 .estrelas {
+  font-size: 5rem;
   font-size: clamp(3.4rem, 13vw, 5rem);
 }
 
@@ -524,6 +530,7 @@ button.tema:active {
 
 .fim h2 {
   margin: 10px 0 6px;
+  font-size: 2.2rem;
   font-size: clamp(1.6rem, 5vw, 2.2rem);
   color: var(--rosa);
 }
@@ -563,7 +570,10 @@ button.tema:active {
 
 .proxima .enche {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: rgba(255, 255, 255, 0.35);
   transform: scaleX(0);
   transform-origin: left;
@@ -583,47 +593,6 @@ button.tema:active {
   }
 }
 
-/* ---------- Temas com níveis (ex.: bandeiras) ---------- */
-
-.niveis {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.nivel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 18px;
-  background: var(--cor, var(--rosa));
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 800;
-  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
-  transition: transform 0.12s;
-}
-
-.nivel small {
-  font-size: 0.78rem;
-  font-weight: 700;
-  opacity: 0.9;
-}
-
-.nivel:hover {
-  transform: translateY(-3px);
-}
-
-.nivel:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
-}
-
 /* ---------- Pergunta com desenho (bandeira) ---------- */
 
 .emojis.com-desenho {
@@ -632,8 +601,25 @@ button.tema:active {
 }
 
 .emojis.com-desenho svg {
-  width: min(330px, 80vw);
+  width: 330px;
+  max-width: 80vw;
   height: auto;
   border-radius: 8px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Aviso de erro (só aparece se algo quebrar) ---------- */
+
+#erro {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 20;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff3f3;
+  border: 2px solid var(--vermelho);
+  color: #9b2c2c;
+  font-weight: 700;
 }
