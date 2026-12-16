@@ -319,7 +319,7 @@ function terminarVez(segundos) {
 }
 
 function elogio() {
-  const frases = ["Acertou! 🎉", "Muito bem! 🌟", "Isso aí! 💖", "Arrasou! ✨", "Uau! 🥳", "Que esperta! 🤩"];
+  const frases = ["Acertou! 🎉", "Muito bem! 🌟", "Isso aí! 💖", "Arrasou! ✨", "Uau! 😄", "Que esperta! 😍"];
   return frases[Math.floor(Math.random() * frases.length)];
 }
 
@@ -405,7 +405,7 @@ function limparConfete() {
 
 function desenharFundo() {
   const fundo = $("fundo");
-  const enfeites = ["🛹", "🎾", "🚲", "⭐", "🏰", "🏡", "💖", "🌳"];
+  const enfeites = ["🏘️", "🎾", "🚲", "⭐", "🏰", "🏡", "💖", "🌳"];
   for (let i = 0; i < 16; i++) {
     const s = document.createElement("span");
     s.textContent = enfeites[i % enfeites.length];

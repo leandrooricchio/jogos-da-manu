@@ -4,7 +4,7 @@
 // COMO ADICIONAR UM PERSONAGEM: copie uma linha de PERSONAGENS e troque:
 //   nome   = como aparece no jogo (não pode repetir)
 //   artigo = "o" ou "a" (para dizer "Era a Julieta!")
-//   emoji  = um emoji antigo (nada novo demais, por causa do tablet)
+//   emoji  = um emoji do Emoji 4.0 ou mais antigo (o tablet não mostra os mais novos)
 //   grupo  = um id de GRUPOS (entra no "Cada um no seu lugar") ou null (fica fora dele)
 //   dicas  = da mais difícil para a mais fácil (entra no "Quem sou eu?" se tiver 2 ou mais).
 //            A última dica precisa ser só dele: nenhum outro personagem pode ter a mesma.
@@ -18,7 +18,7 @@ const GRUPOS = [
 
 const PERSONAGENS = [
   // ---------- Família Campos ----------
-  { nome: "Julieta", artigo: "a", emoji: "🛹", grupo: "campos",
+  { nome: "Julieta", artigo: "a", emoji: "👧", grupo: "campos",
     dicas: ["Eu moro no lado Vila.", "Meu avô é treinador.", "Eu ando de skate pelo bairro.", "Meu apelido é Juli."] },
   { nome: "Hélio", artigo: "o", emoji: "🏅", grupo: "campos",
     dicas: ["Eu sou treinador.", "Eu comando o CEC, o centro esportivo.", "Eu sou o avô da Julieta."] },
@@ -27,7 +27,7 @@ const PERSONAGENS = [
   { nome: "Mariana", artigo: "a", emoji: "💐", grupo: "campos",
     dicas: ["Eu sou da família Campos.", "Eu sou a mãe da Julieta."] },
   { nome: "Vitor", artigo: "o", emoji: "👱", grupo: "campos", dicas: [] },
-  { nome: "Daniel", artigo: "o", emoji: "🧑", grupo: "campos", dicas: [] },
+  { nome: "Daniel", artigo: "o", emoji: "👔", grupo: "campos", dicas: [] },
 
   // ---------- Família Monteiro ----------
   { nome: "Romeu", artigo: "o", emoji: "🎾", grupo: "monteiro",
@@ -39,7 +39,7 @@ const PERSONAGENS = [
   { nome: "Gláucia", artigo: "a", emoji: "💅", grupo: "monteiro",
     dicas: ["Eu adoro aprontar.", "Eu sou irmã do Bernardo.", "Eu sou a tia do Romeu."] },
   { nome: "Leandro", artigo: "o", emoji: "👴", grupo: "monteiro", dicas: [] },
-  { nome: "Fred", artigo: "o", emoji: "🧔", grupo: "monteiro", dicas: [] },
+  { nome: "Fred", artigo: "o", emoji: "🕶️", grupo: "monteiro", dicas: [] },
   { nome: "Nando", artigo: "o", emoji: "👦", grupo: "monteiro", dicas: [] },
 
   // ---------- Pedalzera ----------
@@ -62,7 +62,7 @@ const PERSONAGENS = [
 
   // ---------- Fora do "Cada um no seu lugar" ----------
   // O Dimitri é da família Monteiro, já foi da Pedalzera e hoje é dos Extraordinários.
-  { nome: "Dimitri", artigo: "o", emoji: "🧠", grupo: null,
+  { nome: "Dimitri", artigo: "o", emoji: "🤓", grupo: null,
     dicas: ["Eu não tenho medo de nada.", "Eu já fui da Pedalzera.", "Meu apelido é Crânio."] },
   { nome: "Leon", artigo: "o", emoji: "🦁", grupo: null,
     dicas: ["Eu sou um amigo imaginário.", "Só o Ian consegue me ver.", "Eu uso uma roupa de leão."] },
