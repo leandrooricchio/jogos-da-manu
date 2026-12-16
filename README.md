@@ -7,8 +7,8 @@ Joguinhos de navegador feitos em família, em português, para jogar no computad
 | Jogo | O que é |
 | --- | --- |
 | [❓ Quiz da Manu](quiz/) | Quiz com temas: adivinhar o filme ou desenho pelos emojis e o país pela bandeira (fácil e difícil). Dá para jogar com tempo ou sem pressa. |
-| [⛄ Jogo da Velha na Neve](jogovelha/) | Jogo da velha com personagens de inverno, para 2 jogadores ou contra o computador. |
-| [👗 Closet de Bonecas](bonecas/) | Escolher a boneca e vestir: cabelo, blusas, saias, vestidos, sapatos, acessórios e o lugar de fundo, com cores para escolher. Os looks ficam guardados numa galeria. |
+| [⛄ Jogo da Velha da Manu](jogovelha/) | Jogo da velha com personagens de inverno, para 2 jogadores ou contra o computador. |
+| [👗 Closet de Bonecas da Manu](bonecas/) | Escolher a boneca e vestir: cabelo, blusas, saias, vestidos, sapatos, acessórios e o lugar de fundo, com cores para escolher. Os looks ficam guardados numa galeria. |
 | [🤔 Charadas da Manu](charadas/) | "O que é, o que é?": jogar sozinha escolhendo entre 4 respostas, ou ler as charadas em voz alta para desafiar alguém. Tem dica quando ficar difícil. |
 
 ## Como funciona
@@ -25,7 +25,7 @@ O site é publicado pelo GitHub Pages a partir da raiz da branch `main`. Depois 
 
 Cada rodada tem 10 perguntas, tiradas de um "baralho" embaralhado: uma pergunta só volta depois de pelo menos 3 rodadas.
 
-## Closet de Bonecas: adicionar peças
+## Closet de Bonecas da Manu: adicionar peças
 
 Tudo é desenhado em SVG em `bonecas/desenhos.js`. Para uma peça nova, copie um item da lista certa (`BLUSAS`, `BAIXOS`, `VESTIDOS`, `SAPATOS`, `ACESSORIOS`, `CABELOS`, `LUGARES` ou `BONECAS`) e mude o id, o nome e o desenho. A peça aparece sozinha na aba dela.
 
