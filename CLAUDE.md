@@ -26,6 +26,10 @@ Browser games made with and for a child (around 8 years old). The child picks th
     - `desenharBoneca` holds the layer order. A dress replaces the top and the bottom, and the hands are drawn again on top of the clothes.
     - Use `novoId()` for any clipPath, because the same item can appear several times on a page (thumbnails).
   - `ui.js`: tabs, thumbnails (cropped with each tab's `vista`), color palettes, Surpresa, the look gallery, and saving in `localStorage` (key `bonecas-manu`).
+- `charadas/`: "O que é, o que é?" riddles ("Charadas da Manu"), two modes: `sozinha` (4 options, points, record) and `desafio` (read aloud, "Ver resposta", mark if the other person got it).
+  - `charadas-lista.js`: `CHARADAS` (`pergunta`, `resposta`, `emoji`, `dica`, 3 fixed `erradas`) and `EMOJIS_EXTRAS` (emoji of each wrong option that isn't an answer). `resposta` must not repeat. Every option needs an emoji, and only old ones (no Unicode 12+ like 🪑🪁🪨), because of the tablet.
+  - `charadas.js`: logic with no screen: the deck draw (one deck for both modes, last round goes to the back), building a round, points (10, or 5 with the dica).
+  - `ui.js`: screens, both modes, record and deck in `localStorage` (key `charadas-manu`). `sons.js` is a copy of the quiz's.
 - `quiz/`: quiz with themes.
   - `quiz.js`: logic with no screen. Contains `TEMAS`, the deck draw (`sortearDoBaralho`: a question comes back only after `RODADAS_SEM_REPETIR` rounds), building a round, and points.
   - `ui.js`: the screens (start, question, result), the timer, auto-advance after an answer, records and the deck in `localStorage` (key `quiz-manu`).

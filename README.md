@@ -9,6 +9,7 @@ Joguinhos de navegador feitos em família, em português, para jogar no computad
 | [❓ Quiz da Manu](quiz/) | Quiz com temas: adivinhar o filme ou desenho pelos emojis e o país pela bandeira (fácil e difícil). Dá para jogar com tempo ou sem pressa. |
 | [⛄ Jogo da Velha na Neve](jogovelha/) | Jogo da velha com personagens de inverno, para 2 jogadores ou contra o computador. |
 | [👗 Closet de Bonecas](bonecas/) | Escolher a boneca e vestir: cabelo, blusas, saias, vestidos, sapatos, acessórios e o lugar de fundo, com cores para escolher. Os looks ficam guardados numa galeria. |
+| [🤔 Charadas da Manu](charadas/) | "O que é, o que é?": jogar sozinha escolhendo entre 4 respostas, ou ler as charadas em voz alta para desafiar alguém. Tem dica quando ficar difícil. |
 
 ## Como funciona
 
@@ -27,6 +28,10 @@ Cada rodada tem 10 perguntas, tiradas de um "baralho" embaralhado: uma pergunta 
 ## Closet de Bonecas: adicionar peças
 
 Tudo é desenhado em SVG em `bonecas/desenhos.js`. Para uma peça nova, copie um item da lista certa (`BLUSAS`, `BAIXOS`, `VESTIDOS`, `SAPATOS`, `ACESSORIOS`, `CABELOS`, `LUGARES` ou `BONECAS`) e mude o id, o nome e o desenho. A peça aparece sozinha na aba dela.
+
+## Charadas: adicionar charadas
+
+Copie uma linha em `charadas/charadas-lista.js` e troque a charada, a resposta, o emoji, a dica e as 3 opções erradas (que não podem servir também como resposta). Use emojis antigos, que aparecem em qualquer tablet. Se uma opção errada não for resposta de outra charada, coloque o emoji dela em `EMOJIS_EXTRAS`.
 
 ## Adicionar um jogo novo
 
