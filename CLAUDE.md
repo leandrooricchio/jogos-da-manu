@@ -14,6 +14,7 @@ Browser games made with and for a child (around 8 years old). The child picks th
 - **Made for a child:** big touch targets, short text, gentle feedback on mistakes (show the right answer, never a harsh "fail"), no ads, links or data collection. Saved data stays in `localStorage`.
 - **No personal data in the repo.** It is public.
 - **Commit and push only when asked.** A push publishes the site in about a minute.
+- **`main` is protected** by the "Proteger main" ruleset on GitHub: it can't be deleted or force-pushed. Normal pushes work. Never rewrite history that has been pushed. Wiki, issues and projects are off on purpose.
 
 ## Structure
 
