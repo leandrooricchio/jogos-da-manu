@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Velha Sol e Neve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="neve" aria-hidden="true"></div>
+  <svg class="chao" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q120 30 260 60 T560 55 T860 65 T1200 45 V140 H0 Z" fill="#e4f1ff"/>
+    <path d="M0 95 Q180 60 380 90 T760 85 T1200 80 V140 H0 Z" fill="#fff"/>
+  </svg>
+
+  <main>
+    <h1>Jogo da Velha da <span>Manoela❄</span></h1>
+
+    <div class="modo" role="radiogroup" aria-label="Modo de jogo">
+      <label><input type="radio" name="modo" value="2p" checked><span>👭 2 jogadores</span></label>
+      <label><input type="radio" name="modo" value="cpu"><span>🤖 Contra o computador</span></label>
+    </div>
+
+    <div class="arena">
+      <aside class="jogador" id="painel-X">
+        <h2 class="titulo">Jogador 1</h2>
+        <div class="destaque"></div>
+        <div class="nome"></div>
+        <div class="pontos"></div>
+        <p class="dica">Escolha seu personagem:</p>
+        <div class="opcoes"></div>
+      </aside>
+
+      <section class="centro">
+        <p id="status" aria-live="polite"></p>
+        <div id="tabuleiro"></div>
+        <p class="empates">⛄ Empates: <strong id="pontos-empate">0</strong></p>
+        <div class="botoes">
+          <button id="nova-partida">Nova partida</button>
+          <button id="zerar-placar" class="secundario">Zerar placar</button>
+        </div>
+      </section>
+
+      <aside class="jogador" id="painel-O">
+        <h2 class="titulo">Jogador 2</h2>
+        <div class="destaque"></div>
+        <div class="nome"></div>
+        <div class="pontos"></div>
+        <p class="dica">Escolha seu personagem:</p>
+        <div class="opcoes"></div>
+      </aside>
+    </div>
+
+    <input type="file" id="input-foto" accept="image/*" hidden>
+  </main>
+
+  <div id="festa" aria-hidden="true"></div>
+
+  <script src="game.js"></script>
+  <script src="personagens.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

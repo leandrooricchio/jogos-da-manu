@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz da Manu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fundo" aria-hidden="true"></div>
+  <div id="confete" aria-hidden="true"></div>
+
+  <button id="som" class="som" aria-label="Som ligado">🔊</button>
+
+  <!-- ---------- Tela inicial ---------- -->
+  <main id="tela-inicio" class="tela">
+    <h1>Quiz da Manu <span>✨</span></h1>
+    <p class="sub">Escolha um tema e mostre o que você sabe!</p>
+
+    <div class="modo" role="radiogroup" aria-label="Modo de jogo">
+      <label><input type="radio" name="modo" value="tempo"><span>⏱️ Com tempo</span></label>
+      <label><input type="radio" name="modo" value="calmo"><span>🐢 Sem pressa</span></label>
+    </div>
+
+    <div id="lista-temas" class="temas"></div>
+  </main>
+
+  <!-- ---------- Pergunta ---------- -->
+  <main id="tela-jogo" class="tela" hidden>
+    <div class="topo">
+      <button id="sair" class="botao-leve">← Sair</button>
+      <span id="contador" class="pilula"></span>
+      <span id="placar" class="pilula">⭐ 0</span>
+    </div>
+
+    <div id="relogio" class="relogio">
+      <div class="barra"><div id="barra-tempo"></div></div>
+      <span id="segundos"></span>
+    </div>
+
+    <section class="cartao">
+      <div id="emojis" class="emojis"></div>
+      <p id="pergunta" class="pergunta"></p>
+    </section>
+
+    <div id="opcoes" class="opcoes"></div>
+
+    <p id="aviso" class="aviso" aria-live="polite"></p>
+
+    <div class="acoes">
+      <button id="ajuda" class="botao-leve">🪄 Ajuda 50/50</button>
+      <button id="proxima" class="botao proxima" hidden><span class="enche"></span><span id="proxima-texto">Próxima ➜</span></button>
+    </div>
+  </main>
+
+  <!-- ---------- Resultado ---------- -->
+  <main id="tela-fim" class="tela" hidden>
+    <div class="cartao fim">
+      <div id="estrelas" class="estrelas"></div>
+      <h2 id="mensagem"></h2>
+      <p id="resumo" class="resumo"></p>
+      <p id="recorde" class="recorde"></p>
+      <div class="acoes">
+        <button id="de-novo" class="botao">🔁 Jogar de novo</button>
+        <button id="outro-tema" class="botao-leve">🏠 Outro tema</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="quiz.js"></script>
+  <!-- Temas: um arquivo por tema. Para um tema novo, adicione uma linha aqui. -->
+  <script src="temas/filmes-emoji.js"></script>
+  <script src="sons.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

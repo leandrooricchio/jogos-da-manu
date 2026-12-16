@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo: 3 jeitos de mostrar a bandeira</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .opcoes-exemplo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .opcoes-exemplo .cartao { display: flex; flex-direction: column; gap: 10px; }
+    .opcoes-exemplo h2 { margin: 0; color: var(--rosa); font-size: 1.3rem; }
+    .moldura {
+      display: grid;
+      place-items: center;
+      height: 170px;
+      border-radius: 18px;
+      background: #f6f1ff;
+    }
+    .moldura img, .moldura svg {
+      width: 200px;
+      height: 150px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .emoji-grande { font-size: 5rem; line-height: 1; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+    .windows {
+      display: inline-flex;
+      gap: 2px;
+      font: 700 2.4rem "Segoe UI", system-ui, sans-serif;
+      color: #444;
+    }
+    .windows span { padding: 0 6px; border: 2px solid #999; border-radius: 6px; background: #fff; }
+    .legenda { font-size: 0.95rem; }
+    .lado-a-lado { display: flex; justify-content: space-around; align-items: center; width: 100%; }
+    .lado-a-lado small { display: block; text-align: center; font-weight: 700; }
+    ul { margin: 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main class="tela">
+    <h1>Qual bandeira? <span>🇧🇷</span></h1>
+    <p class="sub">O mesmo Brasil nos 3 jeitos. Escolha o que você prefere para o quiz.</p>
+
+    <div class="opcoes-exemplo">
+      <section class="cartao">
+        <h2>1. Bandeira real baixada</h2>
+        <div class="moldura">
+          <img src="https://cdn.jsdelivr.net/npm/flag-icons@7/flags/4x3/br.svg" alt="Bandeira do Brasil">
+        </div>
+        <ul class="legenda">
+          <li>Igualzinha à de verdade</li>
+          <li>Funciona em qualquer aparelho</li>
+          <li>No quiz fica salva na pasta e funciona sem internet. Aqui no exemplo ela vem da internet.</li>
+        </ul>
+      </section>
+
+      <section class="cartao">
+        <h2>2. Emoji de bandeira</h2>
+        <div class="moldura">
+          <div class="lado-a-lado">
+            <div><span class="emoji-grande">🇧🇷</span><small>Linux, celular, tablet</small></div>
+            <div><span class="windows"><span>B</span><span>R</span></span><small>Windows</small></div>
+          </div>
+        </div>
+        <ul class="legenda">
+          <li>Não precisa baixar nada</li>
+          <li>No Windows vira as letras do país (simulei ao lado), o que entrega a resposta</li>
+        </ul>
+      </section>
+
+      <section class="cartao">
+        <h2>3. Desenhada por mim</h2>
+        <div class="moldura">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Bandeira do Brasil simplificada">
+            <rect width="200" height="150" fill="#009c3b"/>
+            <polygon points="100,16 184,75 100,134 16,75" fill="#ffdf00"/>
+            <circle cx="100" cy="75" r="36" fill="#002776"/>
+            <clipPath id="globo"><circle cx="100" cy="75" r="36"/></clipPath>
+            <path d="M58 66 Q100 54 142 84" stroke="#fff" stroke-width="7" fill="none" clip-path="url(#globo)"/>
+            <g fill="#fff">
+              <circle cx="88" cy="88" r="2"/><circle cx="100" cy="94" r="2.2"/><circle cx="112" cy="90" r="1.8"/>
+              <circle cx="94" cy="100" r="1.6"/><circle cx="108" cy="102" r="1.8"/><circle cx="120" cy="96" r="1.5"/>
+              <circle cx="82" cy="80" r="1.5"/><circle cx="104" cy="58" r="2"/>
+            </g>
+          </svg>
+        </div>
+        <ul class="legenda">
+          <li>Não precisa baixar nada e funciona em tudo</li>
+          <li>Os detalhes ficam simplificados: aqui não tem a frase “Ordem e Progresso” nem as estrelas certinhas</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
