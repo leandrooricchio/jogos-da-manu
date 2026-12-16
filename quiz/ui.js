@@ -237,7 +237,7 @@ function esperarProxima(segundos) {
 }
 
 function elogio() {
-  const frases = ["Acertou! 🎉", "Muito bem! 🌟", "Isso aí! 💖", "Arrasou! ✨", "Uau! 🥳", "Sabe tudo! 🤩"];
+  const frases = ["Acertou! 🎉", "Muito bem! 🌟", "Isso aí! 💖", "Arrasou! ✨", "Uau! 😄", "Sabe tudo! 😍"];
   return frases[Math.floor(Math.random() * frases.length)];
 }
 
