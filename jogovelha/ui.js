@@ -145,8 +145,8 @@ function renderTabuleiro() {
     // Só troca o desenho se mudou, para a animação não repetir à toa.
     if (el.dataset.conteudo !== conteudo) {
       el.dataset.conteudo = conteudo;
-      el.replaceChildren();
-      if (valor) el.append(avatarEl(personagem(conteudo)));
+      el.textContent = "";
+      if (valor) el.appendChild(avatarEl(personagem(conteudo)));
     }
 
     el.classList.toggle("vencedora", Boolean(estado.linhaVencedora && estado.linhaVencedora.includes(i)));
@@ -178,7 +178,8 @@ function renderPainel(marca) {
   const destaque = painel.querySelector(".destaque");
   if (destaque.dataset.id !== p.id) {
     destaque.dataset.id = p.id;
-    destaque.replaceChildren(avatarEl(p));
+    destaque.textContent = "";
+    destaque.appendChild(avatarEl(p));
   }
 
   renderNome(painel.querySelector(".nome"), p);
@@ -189,7 +190,7 @@ function renderPainel(marca) {
   painel.classList.toggle("venceu", estado.vencedor === marca);
 
   const opcoes = painel.querySelector(".opcoes");
-  opcoes.replaceChildren();
+  opcoes.textContent = "";
 
   for (const q of todos()) {
     const wrap = document.createElement("div");
@@ -251,7 +252,8 @@ function renderNome(el, p) {
       salvar();
       renderStatus();
     });
-    el.replaceChildren(input);
+    el.textContent = "";
+    el.appendChild(input);
   }
   if (document.activeElement !== input) input.value = p.nome;
 }
