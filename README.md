@@ -8,6 +8,7 @@ Joguinhos de navegador feitos em família, em português, para jogar no computad
 | --- | --- |
 | [❓ Quiz da Manu](quiz/) | Quiz com temas: adivinhar o filme ou desenho pelos emojis e o país pela bandeira (fácil e difícil). Dá para jogar com tempo ou sem pressa. |
 | [⛄ Jogo da Velha na Neve](jogovelha/) | Jogo da velha com personagens de inverno, para 2 jogadores ou contra o computador. |
+| [👗 Closet de Bonecas](bonecas/) | Escolher a boneca e vestir: cabelo, blusas, saias, vestidos, sapatos, acessórios e o lugar de fundo, com cores para escolher. Os looks ficam guardados numa galeria. |
 
 ## Como funciona
 
@@ -22,6 +23,10 @@ O site é publicado pelo GitHub Pages a partir da raiz da branch `main`. Depois 
 - **Novo tema:** crie um arquivo em `quiz/temas/` (o topo de `filmes-emoji.js` explica como) e adicione uma linha `<script>` em `quiz/index.html`, junto com as outras.
 
 Cada rodada tem 10 perguntas, tiradas de um "baralho" embaralhado: uma pergunta só volta depois de pelo menos 3 rodadas.
+
+## Closet de Bonecas: adicionar peças
+
+Tudo é desenhado em SVG em `bonecas/desenhos.js`. Para uma peça nova, copie um item da lista certa (`BLUSAS`, `BAIXOS`, `VESTIDOS`, `SAPATOS`, `ACESSORIOS`, `CABELOS`, `LUGARES` ou `BONECAS`) e mude o id, o nome e o desenho. A peça aparece sozinha na aba dela.
 
 ## Adicionar um jogo novo
 

@@ -19,6 +19,12 @@ Browser games made with and for a child (around 8 years old). The child picks th
 
 - `index.html` (root): home page with a card for each game. **A new game needs a link here.**
 - `jogovelha/`: tic-tac-toe in the snow (`game.js` holds the rules, `ui.js` the screen, `personagens.js` the SVG characters).
+- `bonecas/`: dress-up dolls ("Closet de Bonecas"). The dolls are original, drawn by us; don't copy a real brand's doll (Polly, Barbie...).
+  - `desenhos.js`: all the SVG. The doll fits in a 200x360 area, and the scene is 300x360 with the doll shifted 50 to the right.
+    - Item lists: `BONECAS`, `CABELOS` (each with `tras`/`frente` parts), `BLUSAS`, `BAIXOS`, `VESTIDOS`, `SAPATOS`, `ACESSORIOS` (one per `lugar`: cabeca/rosto/pescoco/mao/costas, drawn with `atras`/`frente`) and `LUGARES`.
+    - `desenharBoneca` holds the layer order. A dress replaces the top and the bottom, and the hands are drawn again on top of the clothes.
+    - Use `novoId()` for any clipPath, because the same item can appear several times on a page (thumbnails).
+  - `ui.js`: tabs, thumbnails (cropped with each tab's `vista`), color palettes, Surpresa, the look gallery, and saving in `localStorage` (key `bonecas-manu`).
 - `quiz/`: quiz with themes.
   - `quiz.js`: logic with no screen. Contains `TEMAS`, the deck draw (`sortearDoBaralho`: a question comes back only after `RODADAS_SEM_REPETIR` rounds), building a round, and points.
   - `ui.js`: the screens (start, question, result), the timer, auto-advance after an answer, records and the deck in `localStorage` (key `quiz-manu`).

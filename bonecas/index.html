@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet de Bonecas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Se algo der errado (ex.: navegador antigo), mostra o erro na tela em vez de ficar tudo parado. -->
+  <div id="erro" hidden></div>
+  <script>
+    window.addEventListener("error", function (e) {
+      var caixa = document.getElementById("erro");
+      caixa.hidden = false;
+      caixa.textContent = "Ops! Algo deu errado: " + e.message + " (" + (e.filename || "").split("/").pop() + ", linha " + e.lineno + ")";
+    });
+  </script>
+
+  <header>
+    <a class="voltar" href="../index.html">← Jogos da Manu</a>
+    <h1>Closet de <span>Bonecas</span> 👗</h1>
+  </header>
+
+  <main class="jogo">
+    <section class="lado-boneca">
+      <div class="moldura">
+        <div id="palco"></div>
+        <div id="brilhos" aria-hidden="true"></div>
+        <p id="aviso" class="aviso" aria-live="polite"></p>
+      </div>
+
+      <label class="nome">
+        <span>Nome da boneca:</span>
+        <input id="nome" maxlength="16" autocomplete="off" placeholder="Escreva um nome">
+      </label>
+
+      <div class="botoes">
+        <button id="surpresa" class="botao">🎲 Surpresa</button>
+        <button id="guardar" class="botao rosa">💾 Guardar look</button>
+        <button id="tirar" class="botao leve">🧹 Tirar tudo</button>
+      </div>
+    </section>
+
+    <section class="lado-roupas">
+      <nav id="abas" class="abas"></nav>
+      <div id="itens" class="itens"></div>
+      <div id="cores" class="cores"></div>
+    </section>
+  </main>
+
+  <section class="galeria-caixa">
+    <h2>💖 Meus looks</h2>
+    <p id="galeria-vazia" class="vazia">Monte um look e toque em “Guardar look” para ele aparecer aqui.</p>
+    <div id="galeria" class="galeria"></div>
+  </section>
+
+  <script src="desenhos.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
