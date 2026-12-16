@@ -1,6 +1,8 @@
 // Telas da Turma de Castanheiras: início (escolher o modo), jogo e resultado.
-//   "quem":  Quem sou eu? As dicas aparecem uma de cada vez; com menos dicas, mais estrelas.
-//   "lugar": Cada um no seu lugar. Toca na turma certa de cada personagem.
+//   "quem":    Quem sou eu? As dicas aparecem uma de cada vez; com menos dicas, mais estrelas.
+//   "lugar":   Cada um no seu lugar. Toca na família ou turma certa de cada personagem.
+//   "lado":    Torre ou Vila? Toca no lado do bairro de cada personagem.
+//   "verdade": Verdade ou mentira? Diz se a frase aconteceu na novela.
 
 const CHAVE_SALVO = "castanheiras-manu";
 const $ = (id) => document.getElementById(id);
@@ -16,7 +18,7 @@ function carregarSalvo() {
     const dados = JSON.parse(localStorage.getItem(CHAVE_SALVO)) || {};
     return {
       som: dados.som !== false,
-      recordes: dados.recordes || {}, // { quem: estrelas, lugar: acertos }
+      recordes: dados.recordes || {}, // { quem: estrelas, lugar/lado/verdade: acertos }
       baralhos: dados.baralhos || {}, // um baralho por modo (ver sortearDoBaralho)
     };
   } catch (e) {
@@ -60,12 +62,12 @@ function reiniciarAnimacao(el, classe) {
 function desenharInicio() {
   pararTimer();
   jogo = null;
-  const rq = $("recorde-quem");
-  rq.hidden = !salvo.recordes.quem;
-  rq.textContent = `🏆 Recorde: ${salvo.recordes.quem} ⭐`;
-  const rl = $("recorde-lugar");
-  rl.hidden = !salvo.recordes.lugar;
-  rl.textContent = `🏆 Recorde: ${salvo.recordes.lugar} acertos`;
+  ["quem", "lugar", "lado", "verdade"].forEach((modo) => {
+    const r = $(`recorde-${modo}`);
+    const valor = salvo.recordes[modo];
+    r.hidden = !valor;
+    r.textContent = `🏆 Recorde: ${valor} ${modo === "quem" ? "⭐" : "acertos"}`;
+  });
   mostrarTela("inicio");
 }
 
@@ -86,8 +88,9 @@ function comecar(modo) {
     porGrupo: {},
   };
   $("area-quem").hidden = modo !== "quem";
-  $("area-lugar").hidden = modo !== "lugar";
-  if (modo === "lugar") desenharCasinhas();
+  $("area-lugar").hidden = !SEPARAR[modo];
+  $("area-verdade").hidden = modo !== "verdade";
+  if (SEPARAR[modo]) desenharCasinhas();
   mostrarRodada();
   mostrarTela("jogo");
 }
@@ -101,6 +104,7 @@ function mostrarRodada() {
   $("aviso").className = "aviso";
   $("proxima").hidden = true;
   if (jogo.modo === "quem") mostrarQuem();
+  else if (jogo.modo === "verdade") mostrarVerdade();
   else mostrarLugar();
 }
 
@@ -202,12 +206,14 @@ function marcarOpcoes(certo) {
   });
 }
 
-// ========== Cada um no seu lugar ==========
+// ========== Cada um no seu lugar / Torre ou Vila? ==========
 
 function desenharCasinhas() {
   const caixa = $("casinhas");
   caixa.innerHTML = "";
-  GRUPOS.forEach((g) => {
+  caixa.className = `casinhas casinhas-${SEPARAR[jogo.modo].casinhas.length}`;
+  $("pergunta-lugar").textContent = SEPARAR[jogo.modo].pergunta;
+  SEPARAR[jogo.modo].casinhas.forEach((g) => {
     const b = document.createElement("button");
     b.className = "casinha";
     b.dataset.grupo = g.id;
@@ -249,20 +255,20 @@ function responderLugar(idGrupo, botao) {
   if (!jogo || jogo.respondida) return;
   jogo.respondida = true;
   const p = personagem(jogo.rodada[jogo.indice]);
-  const g = grupo(p.grupo);
-  const certa = document.querySelector(`.casinha[data-grupo="${p.grupo}"]`);
+  const g = casinhaDe(jogo.modo, p);
+  const certa = document.querySelector(`.casinha[data-grupo="${g.id}"]`);
   const aviso = $("aviso");
   document.querySelectorAll(".casinha").forEach((b) => { b.disabled = true; });
-  jogo.porGrupo[p.grupo] = (jogo.porGrupo[p.grupo] || 0) + 1;
+  jogo.porGrupo[g.id] = (jogo.porGrupo[g.id] || 0) + 1;
 
-  if (idGrupo === p.grupo) {
+  if (idGrupo === g.id) {
     jogo.acertos++;
     aviso.textContent = `${elogio()}`;
     aviso.className = "aviso bom";
     Sons.acerto();
     reiniciarAnimacao(certa, "certa");
     voarPara(certa, 0);
-    terminarVez(SEGUNDOS_ATE_PROXIMA.lugar);
+    terminarVez(SEGUNDOS_ATE_PROXIMA[jogo.modo]);
   } else {
     aviso.textContent = `${maiuscula(comArtigo(p))} ${g.frase}! ${g.emoji}`;
     aviso.className = "aviso quase";
@@ -271,7 +277,7 @@ function responderLugar(idGrupo, botao) {
     reiniciarAnimacao($("personagem"), "balanca");
     certa.classList.add("brilha");
     voarPara(certa, 900);
-    terminarVez(SEGUNDOS_ATE_PROXIMA_ERRO.lugar);
+    terminarVez(SEGUNDOS_ATE_PROXIMA_ERRO[jogo.modo]);
   }
   desenharPlacar();
 }
@@ -300,11 +306,58 @@ function voarPara(casinha, atraso) {
   }, atraso);
 }
 
+// ========== Verdade ou mentira? ==========
+
+function mostrarVerdade() {
+  const f = fato(jogo.rodada[jogo.indice]);
+  $("fato-emoji").textContent = f.emoji;
+  $("fato-texto").textContent = f.texto;
+  $("fato-explica").hidden = true;
+  reiniciarAnimacao($("cartao-verdade"), "pula");
+  $("botao-dica").hidden = true;
+  ["botao-verdade", "botao-mentira"].forEach((id) => {
+    const b = $(id);
+    b.disabled = false;
+    b.classList.remove("certa", "errada", "apagada");
+  });
+}
+
+function responderVerdade(disseVerdade) {
+  if (!jogo || jogo.modo !== "verdade" || jogo.respondida) return;
+  jogo.respondida = true;
+  const f = fato(jogo.rodada[jogo.indice]);
+  const acertou = disseVerdade === f.verdade;
+  const certo = $(f.verdade ? "botao-verdade" : "botao-mentira");
+  const escolhido = $(disseVerdade ? "botao-verdade" : "botao-mentira");
+  ["botao-verdade", "botao-mentira"].forEach((id) => { $(id).disabled = true; });
+  certo.classList.add("certa");
+  if (!acertou) escolhido.classList.add("errada");
+
+  const explica = $("fato-explica");
+  explica.textContent = f.explica;
+  explica.hidden = false;
+
+  const aviso = $("aviso");
+  if (acertou) {
+    jogo.acertos++;
+    aviso.textContent = `${elogio()} É ${f.verdade ? "verdade" : "mentira"}!`;
+    aviso.className = "aviso bom";
+    Sons.acerto();
+    soltarConfete(25);
+  } else {
+    aviso.textContent = f.verdade ? "Era verdade! 👍" : "Era mentira! 👎";
+    aviso.className = "aviso quase";
+    Sons.erro();
+  }
+  desenharPlacar();
+  terminarVez(acertou ? SEGUNDOS_ATE_PROXIMA.verdade : SEGUNDOS_ATE_PROXIMA_ERRO.verdade);
+}
+
 function maiuscula(texto) {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-// ========== Comum aos dois modos ==========
+// ========== Comum a todos os modos ==========
 
 function terminarVez(segundos) {
   $("botao-dica").hidden = true;
@@ -353,7 +406,9 @@ function mostrarResultado() {
     n = estrelasDe(jogo.acertos, total);
     valor = jogo.acertos;
     unidade = "acertos";
-    $("resumo").textContent = `Você colocou ${jogo.acertos} de ${total} no lugar certo.`;
+    $("resumo").textContent = jogo.modo === "verdade"
+      ? `Você acertou ${jogo.acertos} de ${total}.`
+      : `Você colocou ${jogo.acertos} de ${total} no lugar certo.`;
   }
 
   const anterior = salvo.recordes[jogo.modo] || 0;
@@ -436,6 +491,10 @@ $("som").addEventListener("click", () => {
 
 $("modo-quem").addEventListener("click", () => comecar("quem"));
 $("modo-lugar").addEventListener("click", () => comecar("lugar"));
+$("modo-lado").addEventListener("click", () => comecar("lado"));
+$("modo-verdade").addEventListener("click", () => comecar("verdade"));
+$("botao-verdade").addEventListener("click", () => responderVerdade(true));
+$("botao-mentira").addEventListener("click", () => responderVerdade(false));
 $("botao-dica").addEventListener("click", pedirDica);
 $("proxima").addEventListener("click", () => proxima());
 $("sair").addEventListener("click", () => { Sons.clique(); desenharInicio(); });

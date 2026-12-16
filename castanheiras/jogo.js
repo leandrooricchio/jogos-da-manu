@@ -1,13 +1,21 @@
-// Lógica do jogo (sem tela): baralho, rodadas dos dois modos e pontos.
-// Os personagens ficam em turma.js (PERSONAGENS e GRUPOS).
-//   "quem"  = Quem sou eu?          (dicas uma de cada vez, 4 personagens para escolher)
-//   "lugar" = Cada um no seu lugar  (toca no grupo certo de cada personagem)
+// Lógica do jogo (sem tela): baralho, rodadas dos modos e pontos.
+// Os personagens ficam em turma.js (PERSONAGENS, GRUPOS e LADOS) e as frases em fatos.js (FATOS).
+//   "quem"    = Quem sou eu?          (dicas uma de cada vez, 4 personagens para escolher)
+//   "lugar"   = Cada um no seu lugar  (toca na família ou turma certa)
+//   "lado"    = Torre ou Vila?        (toca no lado certo do bairro)
+//   "verdade" = Verdade ou mentira?   (diz se a frase aconteceu na novela)
 
-const POR_RODADA = { quem: 8, lugar: 12 };
+const POR_RODADA = { quem: 8, lugar: 12, lado: 12, verdade: 10 };
 const ESTRELAS_MAX_POR_PERSONAGEM = 3;
 // Depois de responder, quanto tempo até ir sozinho para o próximo.
-const SEGUNDOS_ATE_PROXIMA = { quem: 3, lugar: 1.8 };
-const SEGUNDOS_ATE_PROXIMA_ERRO = { quem: 4.5, lugar: 3.2 }; // dá tempo de ler a resposta certa
+const SEGUNDOS_ATE_PROXIMA = { quem: 3, lugar: 1.8, lado: 1.8, verdade: 3 };
+const SEGUNDOS_ATE_PROXIMA_ERRO = { quem: 4.5, lugar: 3.2, lado: 3.2, verdade: 5 }; // dá tempo de ler
+
+// Os modos de separar: em que casinhas e por qual campo do personagem.
+const SEPARAR = {
+  lugar: { casinhas: GRUPOS, campo: "grupo", pergunta: "Qual é a turma?" },
+  lado: { casinhas: LADOS, campo: "lado", pergunta: "De que lado do bairro?" },
+};
 
 function embaralhar(lista) {
   const copia = [...lista];
@@ -24,21 +32,32 @@ function personagem(nome) {
   return PERSONAGENS.find((p) => p.nome === nome);
 }
 
-function grupo(id) {
-  return GRUPOS.find((g) => g.id === id);
+function fato(texto) {
+  return FATOS.find((f) => f.texto === texto);
 }
 
-// Quem entra em cada modo.
+// A casinha certa de um personagem num modo de separar (um item de GRUPOS ou de LADOS).
+function casinhaDe(modo, p) {
+  const s = SEPARAR[modo];
+  return s.casinhas.find((c) => c.id === p[s.campo]);
+}
+
+// Quem (ou o quê) entra em cada modo, cada um com um id que não se repete.
 function participantes(modo) {
   if (modo === "quem") return PERSONAGENS.filter((p) => p.dicas.length >= 2);
-  return PERSONAGENS.filter((p) => p.grupo);
+  if (modo === "verdade") return FATOS;
+  return PERSONAGENS.filter((p) => p[SEPARAR[modo].campo]);
 }
 
-// Sorteio tipo baralho: os personagens saem de uma fila embaralhada e só se repetem
+function idDe(modo, item) {
+  return modo === "verdade" ? item.texto : item.nome;
+}
+
+// Sorteio tipo baralho: os itens saem de uma fila embaralhada e só se repetem
 // depois que todos saírem. Quando a fila acaba, os da última rodada vão para o fundo.
-//   baralho = { fila: [nomes que ainda não saíram], ultima: [nomes da última rodada] }
+//   baralho = { fila: [ids que ainda não saíram], ultima: [ids da última rodada] }
 function sortearDoBaralho(modo, baralho, quantidade) {
-  const todos = participantes(modo).map((p) => p.nome);
+  const todos = participantes(modo).map((item) => idDe(modo, item));
   const existe = (n) => todos.indexOf(n) >= 0;
   baralho = baralho || {};
   const ultima = (baralho.ultima || []).filter(existe);
@@ -59,13 +78,15 @@ function sortearDoBaralho(modo, baralho, quantidade) {
   return { escolhidos, baralho: { fila, ultima: escolhidos } };
 }
 
-// Quem sou eu: 3 opções erradas, primeiro do mesmo grupo (fica mais difícil), depois as outras.
+// Quem sou eu: 3 opções erradas, primeiro parecidas (mesma família/turma, ou mesmo lado),
+// que deixam o jogo mais difícil, depois as outras.
 function opcoesErradas(p) {
   const outros = participantes("quem").filter((o) => o.nome !== p.nome);
-  const mesmoGrupo = p.grupo ? outros.filter((o) => o.grupo === p.grupo) : [];
-  const resto = outros.filter((o) => mesmoGrupo.indexOf(o) < 0);
-  // No máximo 2 do mesmo grupo, para sempre ter um pouco de mistura.
-  const escolhidas = embaralhar(mesmoGrupo).slice(0, 2);
+  const parecido = (o) => (p.grupo && o.grupo === p.grupo) || (!p.grupo && p.lado && o.lado === p.lado);
+  const parecidos = outros.filter(parecido);
+  const resto = outros.filter((o) => parecidos.indexOf(o) < 0);
+  // No máximo 2 parecidos, para sempre ter um pouco de mistura.
+  const escolhidas = embaralhar(parecidos).slice(0, 2);
   return escolhidas.concat(embaralhar(resto)).slice(0, 3).map((o) => o.nome);
 }
 

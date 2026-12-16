@@ -34,11 +34,23 @@
         <span class="modo-desc">Leia as dicas e descubra o personagem. Com menos dicas, mais estrelas!</span>
         <span id="recorde-quem" class="modo-recorde" hidden></span>
       </button>
-      <button id="modo-lugar" class="modo-cartao" style="--cor: #5b7fe0">
-        <span class="modo-icone">🏰🏡</span>
+      <button id="modo-lugar" class="modo-cartao" style="--cor: #2fb57f">
+        <span class="modo-icone">🏰🚲</span>
         <span class="modo-nome">Cada um no seu lugar</span>
         <span class="modo-desc">Monteiro, Campos, Pedalzera ou Extraordinários? Leve cada um para a sua turma!</span>
         <span id="recorde-lugar" class="modo-recorde" hidden></span>
+      </button>
+      <button id="modo-lado" class="modo-cartao" style="--cor: #5b7fe0">
+        <span class="modo-icone">🏢🏘️</span>
+        <span class="modo-nome">Torre ou Vila?</span>
+        <span class="modo-desc">De que lado do bairro é cada um?</span>
+        <span id="recorde-lado" class="modo-recorde" hidden></span>
+      </button>
+      <button id="modo-verdade" class="modo-cartao" style="--cor: #f39c34">
+        <span class="modo-icone">👍👎</span>
+        <span class="modo-nome">Verdade ou mentira?</span>
+        <span class="modo-desc">Isso aconteceu na novela ou não?</span>
+        <span id="recorde-verdade" class="modo-recorde" hidden></span>
       </button>
     </div>
   </main>
@@ -68,8 +80,22 @@
           <div id="personagem-nome" class="personagem-nome"></div>
         </div>
       </div>
-      <p class="pergunta-lugar">Qual é a turma?</p>
+      <p id="pergunta-lugar" class="pergunta-lugar">Qual é a turma?</p>
       <div id="casinhas" class="casinhas"></div>
+    </section>
+
+    <!-- Verdade ou mentira? -->
+    <section id="area-verdade" hidden>
+      <div id="cartao-verdade" class="cartao">
+        <p class="oque">Verdade ou mentira?</p>
+        <div id="fato-emoji" class="fato-emoji"></div>
+        <p id="fato-texto" class="fato-texto"></p>
+        <p id="fato-explica" class="fato-explica" hidden></p>
+      </div>
+      <div class="verdade-botoes">
+        <button id="botao-verdade" class="opcao cor-verdade"><span class="opcao-emoji">👍</span><span class="opcao-nome">Verdade</span></button>
+        <button id="botao-mentira" class="opcao cor-mentira"><span class="opcao-emoji">👎</span><span class="opcao-nome">Mentira</span></button>
+      </div>
     </section>
 
     <p id="aviso" class="aviso" aria-live="polite"></p>
@@ -96,6 +122,7 @@
 
   <script src="sons.js"></script>
   <script src="turma.js"></script>
+  <script src="fatos.js"></script>
   <script src="jogo.js"></script>
   <script src="ui.js"></script>
 </body>
