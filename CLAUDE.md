@@ -30,6 +30,9 @@ Browser games made with and for a child (around 8 years old). The child picks th
   - `charadas-lista.js`: `CHARADAS` (`pergunta`, `resposta`, `emoji`, `dica`, 3 fixed `erradas`) and `EMOJIS_EXTRAS` (emoji of each wrong option that isn't an answer). `resposta` must not repeat. Every option needs an emoji, and only old ones (no Unicode 12+ like 🪑🪁🪨), because of the tablet.
   - `charadas.js`: logic with no screen: the deck draw (one deck for both modes, last round goes to the back), building a round, points (10, or 5 with the dica).
   - `ui.js`: screens, both modes, record and deck in `localStorage` (key `charadas-manu`). `sons.js` is a copy of the quiz's.
+- `castanheiras/`: "Turma de Castanheiras", about the kids' telenovela *A Infância de Romeu e Julieta* (SBT/Prime Video). Only emoji and text, no images, logo or music from the show. Only facts from the beginning of the story. Two modes: `quem` (Quem sou eu?: clues one at a time, 3/2/1 stars) and `lugar` (Cada um no seu lugar: tap the right group).
+  - `turma.js`: `GRUPOS` (família Monteiro, família Campos, Pedalzera, Extraordinários) and `PERSONAGENS` (`nome`, `artigo`, `emoji`, `grupo` or `null`, `dicas` hardest first). `nome` must not repeat, and the last clue must belong to that character alone. A character enters Quem sou eu with 2 or more `dicas`, and Cada um no seu lugar when it has a `grupo`.
+  - `jogo.js`: logic with no screen (one deck per mode, rounds, stars). `ui.js`: screens, records and decks in `localStorage` (key `castanheiras-manu`). `sons.js` is a copy of the quiz's.
 - `quiz/`: quiz with themes.
   - `quiz.js`: logic with no screen. Contains `TEMAS`, the deck draw (`sortearDoBaralho`: a question comes back only after `RODADAS_SEM_REPETIR` rounds), building a round, and points.
   - `ui.js`: the screens (start, question, result), the timer, auto-advance after an answer, records and the deck in `localStorage` (key `quiz-manu`).

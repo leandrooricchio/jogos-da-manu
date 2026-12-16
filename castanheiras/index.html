@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turma de Castanheiras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Se algo der errado (ex.: navegador antigo), mostra o erro na tela em vez de ficar tudo parado. -->
+  <div id="erro" hidden></div>
+  <script>
+    window.addEventListener("error", function (e) {
+      var caixa = document.getElementById("erro");
+      caixa.hidden = false;
+      caixa.textContent = "Ops! Algo deu errado: " + e.message + " (" + (e.filename || "").split("/").pop() + ", linha " + e.lineno + ")";
+    });
+  </script>
+  <div id="fundo" aria-hidden="true"></div>
+  <div id="confete" aria-hidden="true"></div>
+
+  <button id="som" class="som" aria-label="Som ligado">🔊</button>
+
+  <!-- ---------- Tela inicial ---------- -->
+  <main id="tela-inicio" class="tela">
+    <a class="voltar" href="../index.html">← Jogos da Manu</a>
+    <h1>Turma de Castanheiras <span>🛹</span></h1>
+    <p class="sub">Você conhece a turma do Romeu e da Julieta?</p>
+
+    <div class="modos">
+      <button id="modo-quem" class="modo-cartao" style="--cor: #ff6fa5">
+        <span class="modo-icone">🕵️</span>
+        <span class="modo-nome">Quem sou eu?</span>
+        <span class="modo-desc">Leia as dicas e descubra o personagem. Com menos dicas, mais estrelas!</span>
+        <span id="recorde-quem" class="modo-recorde" hidden></span>
+      </button>
+      <button id="modo-lugar" class="modo-cartao" style="--cor: #5b7fe0">
+        <span class="modo-icone">🏰🏡</span>
+        <span class="modo-nome">Cada um no seu lugar</span>
+        <span class="modo-desc">Monteiro, Campos, Pedalzera ou Extraordinários? Leve cada um para a sua turma!</span>
+        <span id="recorde-lugar" class="modo-recorde" hidden></span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ---------- Jogo ---------- -->
+  <main id="tela-jogo" class="tela" hidden>
+    <div class="topo">
+      <button id="sair" class="botao-leve">← Sair</button>
+      <span id="contador" class="pilula"></span>
+      <span id="placar" class="pilula">⭐ 0</span>
+    </div>
+
+    <!-- Quem sou eu? -->
+    <section id="area-quem" hidden>
+      <div id="cartao-quem" class="cartao">
+        <p class="oque">Quem sou eu? <span id="vale" class="vale"></span></p>
+        <ol id="dicas" class="dicas"></ol>
+      </div>
+      <div id="opcoes" class="opcoes"></div>
+    </section>
+
+    <!-- Cada um no seu lugar -->
+    <section id="area-lugar" hidden>
+      <div class="palco">
+        <div id="personagem" class="personagem">
+          <div id="personagem-emoji" class="personagem-emoji"></div>
+          <div id="personagem-nome" class="personagem-nome"></div>
+        </div>
+      </div>
+      <p class="pergunta-lugar">Qual é a turma?</p>
+      <div id="casinhas" class="casinhas"></div>
+    </section>
+
+    <p id="aviso" class="aviso" aria-live="polite"></p>
+
+    <div class="acoes">
+      <button id="botao-dica" class="botao-leve">💡 Mais uma dica</button>
+      <button id="proxima" class="botao proxima" hidden><span class="enche"></span><span>Próxima ➜</span></button>
+    </div>
+  </main>
+
+  <!-- ---------- Resultado ---------- -->
+  <main id="tela-fim" class="tela" hidden>
+    <div class="cartao fim">
+      <div id="estrelas" class="estrelas"></div>
+      <h2 id="mensagem"></h2>
+      <p id="resumo" class="resumo"></p>
+      <p id="recorde" class="recorde"></p>
+      <div class="acoes">
+        <button id="de-novo" class="botao">🔁 Jogar de novo</button>
+        <button id="inicio" class="botao-leve">🏠 Início</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="sons.js"></script>
+  <script src="turma.js"></script>
+  <script src="jogo.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
